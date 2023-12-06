@@ -7,18 +7,27 @@ namespace vs::graphic {
     class IWindowMenu;
     class Entity;
     namespace imgui {
-        class AMenu;
+        class Text;
         class AWindow;
-
         namespace windows {
             class EditWindow;
         };
 
         class AWindowMenu;
 
-        namespace math
-        {
+        class AMenu;
+        namespace menus {
+            class EditTopMenu;
+        }; // namespace menus
+
+        namespace math {
             class ImGuiVec2;
         } // namespace math
+
+        class ATable;
+        namespace table {
+            class FileTable;
+            class EditWindowTable;
+        };
     } // namespace imgui
 }

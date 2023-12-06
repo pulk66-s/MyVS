@@ -12,7 +12,11 @@ namespace vs::graphic::imgui::windows
     }
 
     void EditWindow::display() {
-        AWindow::display();
+        if (this->startDisplay()) {
+            this->editTopMenu.display();
+            this->editWindowTable.display();
+            this->endDisplay();
+        }
         _size = ImGui::GetIO().DisplaySize;
     }
 } // namespace vs::graphic::imgui::windows

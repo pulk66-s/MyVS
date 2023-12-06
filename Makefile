@@ -18,6 +18,10 @@ CFLAGS		+=	`sdl2-config --cflags`
 SRC			=	src/main.cpp								\
 				src/Graphic/ImGui/Windows/EditWindow.cpp	\
 				src/Graphic/ImGui/AWindow.cpp				\
+				src/Graphic/ImGui/Menus/EditTopMenu.cpp		\
+				src/Graphic/ImGui/Table/FileTable.cpp		\
+				src/Graphic/ImGui/Table/EditWindowTable.cpp	\
+				src/Graphic/ImGui/ATable.cpp				\
 
 SRC			+= $(IMGUI_DIR)/imgui.cpp 							\
 			$(IMGUI_DIR)/imgui_demo.cpp 						\
