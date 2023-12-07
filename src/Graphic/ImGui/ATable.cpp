@@ -1,21 +1,22 @@
 #include "Graphic/ImGui/ATable.hpp"
-#include "imgui.h"
 
 namespace vs::graphic::imgui
 {
     ATable::ATable(std::string name, std::size_t columnCount)
         : name(name), columnCount(columnCount) {
         this->columnNames.resize(columnCount);
+        this->columnFlags.resize(columnCount);
+        this->flags = ImGuiTableFlags_None;
     }
 
     bool ATable::startDisplay() {
-        return ImGui::BeginTable(this->name.c_str(), this->columnCount);
+        return ImGui::BeginTable(this->name.c_str(), this->columnCount, this->flags);
     }
 
     void ATable::display() {
         if (this->startDisplay()) {
             for (std::size_t i = 0; i < this->columnCount; i++) {
-                ImGui::TableSetupColumn(this->columnNames[i].c_str());
+                ImGui::TableSetupColumn(this->columnNames[i].c_str(), this->columnFlags[i]);
             }
             ImGui::TableHeadersRow();
             for (std::vector<IGraphic *> row : this->cells) {
@@ -37,6 +38,12 @@ namespace vs::graphic::imgui
     void ATable::columnName(std::size_t index, std::string name) {
         if (index < this->columnCount) {
             this->columnNames[index] = name;
+        }
+    }
+
+    void ATable::columnFlag(std::size_t index, ImGuiTableColumnFlags flag) {
+        if (index < this->columnCount) {
+            this->columnFlags[index] = flag;
         }
     }
 

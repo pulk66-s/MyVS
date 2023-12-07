@@ -9,6 +9,7 @@ namespace vs::graphic {
     namespace imgui {
         class Text;
         class AWindow;
+        class Child;
         namespace windows {
             class EditWindow;
         };
